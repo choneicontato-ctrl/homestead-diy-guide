@@ -6,12 +6,13 @@ fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
 // ============================================================
-// THEME & PORTAL CONFIG (Master Portal Template — Niche #7)
+// THEME & PORTAL CONFIG (Master Portal Template v2 — Variant A: Wirecutter Matrix)
 // ============================================================
 const THEME = {
   siteName: 'Homestead DIY Guide',
   siteUrl: 'https://homestead-diy-guide.pages.dev',
   tagline: 'Independent Off-Grid Living, Backyard Gardening, Woodworking & Preparedness Reviews (US)',
+  layoutVariant: 'wirecutter',
   adsenseId: 'ca-pub-9496112845527598',
   ga4Id: 'G-9NT38RN3SY',
   indexNowKey: '4f8a2c9e1b7d3a6f5e0c8d2a9b4e7f1c',
@@ -43,8 +44,13 @@ const PRODUCTS = [
     slug: 'josephs-well-water-guide-review',
     name: "Joseph's Well Water System Guide",
     category: 'Off-Grid Water & Power',
-    badge: 'Printed Book',
+    badge: 'Best Printed Water Guide',
     format: 'Printed Book · Off-Grid Water',
+    deliveryType: 'physical',
+    bestFor: 'Homesteaders & preppers wanting an offline printed drought water guide',
+    notFor: 'Readers looking strictly for instant PDF-only downloads without shipping',
+    pros: ['Physical printed manual accessible without power or internet', 'Focused on practical household drought and off-grid water resilience', 'Direct official checkout with publisher support'],
+    cons: ['Requires physical shipping time compared to instant digital guides', 'DIY water collection output depends on local climate and setup'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_1598075/image/product/QDX17G0N.png',
     summary: 'Printed handbook presenting a DIY off-grid water-generation approach designed for homesteaders, preppers, and households planning for drought resilience.',
     highlights: ['Physical printed book format for offline reference', 'Tailored to homesteading, green energy, and drought preparedness', 'Verify current shipping options and guarantee terms on the official page'],
@@ -54,8 +60,13 @@ const PRODUCTS = [
     slug: 'medicinal-garden-kit-review',
     name: 'Medicinal Garden Kit',
     category: 'Backyard Gardening & Herbs',
-    badge: 'Physical Kit',
+    badge: 'Best Physical Seed Kit',
     format: 'Seed Kit · Backyard Herbs',
+    deliveryType: 'physical',
+    bestFor: 'Home gardeners who want physical herb seeds shipped ready to plant',
+    notFor: 'Buyers who only want a digital reading guide without physical planting',
+    pros: ['Physical deliverable seed kit for hands-on backyard growing', 'Accessible for beginner and intermediate home gardeners', 'Includes curated traditional herb varieties in one package'],
+    cons: ['Requires soil, sunlight, and seasonal watering patience', 'Check local growing zone suitability on the official page'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_982786/image/product/XMOVSTQF.png',
     summary: 'Physical deliverable seed kit focused on growing traditional medicinal plants at home for backyard gardening and household self-reliance.',
     highlights: ['Physical seed kit delivered directly to your door', 'Built for beginner and intermediate backyard gardeners', 'Check seed varieties and planting instructions on the official site'],
@@ -65,8 +76,13 @@ const PRODUCTS = [
     slug: 'the-self-sufficient-backyard-review',
     name: 'The Self-Sufficient Backyard',
     category: 'Backyard Gardening & Herbs',
-    badge: 'Homestead Classic',
+    badge: 'Best Overall Homestead Book',
     format: 'Printed Book · Homesteading',
+    deliveryType: 'physical',
+    bestFor: 'Suburban and rural homeowners building a broad quarter-acre homestead plan',
+    notFor: 'Readers seeking a single-topic woodworking or electronics manual',
+    pros: ['Broad coverage of food production, off-grid projects, and DIY builds', 'Printed edition built for long-term workshop and home shelf use', 'Well-suited for suburban yards as well as rural properties'],
+    cons: ['Broad scope means individual topics are less specialized than dedicated niche books', 'Requires shipping time for the printed copy'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_972962/image/product/CB0AV3HH.png',
     summary: 'Printed homesteading book covering small-space food production, off-grid projects, backyard gardening, DIY builds, and everyday self-sufficiency.',
     highlights: ['Covers practical small-property and suburban homestead projects', 'Printed edition ideal for keeping in a workshop or home library', 'Review table of contents and delivery details on the official site'],
@@ -76,8 +92,13 @@ const PRODUCTS = [
     slug: 'beginners-guide-to-woodworking-hand-tools-review',
     name: "The Beginner's Guide to Woodworking with Hand Tools",
     category: 'Woodworking & DIY Plans',
-    badge: 'Hand Tools DIY',
+    badge: 'Best Small-Space Woodworking',
     format: 'Digital Ebook · Woodworking',
+    deliveryType: 'digital',
+    bestFor: 'Apartment and small-garage beginners building furniture with hand tools',
+    notFor: 'Experienced woodworkers looking for heavy table-saw shop blueprints',
+    pros: ['Apartment-friendly approach with low noise and minimal fine dust', 'Avoids expensive power-tool startup costs', 'Instant digital access right after checkout'],
+    cons: ['Hand-tool builds take more manual effort than power-tool workflows', 'Digital-only format requires a phone, tablet, or printer'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_4776295/image/product/L3TC3BCJ.png',
     summary: 'Apartment-friendly digital woodworking guide built around hand tools, helping beginners build practical furniture projects without a full workshop or heavy power tools.',
     highlights: ['Designed for small spaces, garages, and apartments', 'Focuses on essential hand tools rather than costly machinery', 'Instant digital access via the official publisher page'],
@@ -87,8 +108,13 @@ const PRODUCTS = [
     slug: 'teds-woodworking-plans-review',
     name: 'TedsWoodworking DIY Plans',
     category: 'Woodworking & DIY Plans',
-    badge: 'Digital Plans',
+    badge: 'Best Project Blueprint Library',
     format: 'Digital Download · Blueprints',
+    deliveryType: 'digital',
+    bestFor: 'DIY builders and hobbyists wanting a wide catalog of downloadable plans',
+    notFor: 'Beginners wanting a single short hand-tool starter course',
+    pros: ['Downloadable project blueprints covering indoor and outdoor builds', 'Instant digital library accessible across devices', 'Useful reference for sheds, furniture, and weekend workshop builds'],
+    cons: ['Large catalog requires filtering to pick the right beginner project', 'Check exact tool and lumber requirements before cutting'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_5942011/image/product/LI15XEMK.png',
     summary: 'Digital woodworking plans package created for DIY builders, hobbyists, and craft enthusiasts looking for step-by-step project blueprints.',
     highlights: ['Downloadable woodworking blueprints and project diagrams', 'Suitable for home workshops, sheds, and outdoor DIY builds', 'Confirm included plan list and access terms on the official page'],
@@ -98,8 +124,13 @@ const PRODUCTS = [
     slug: 'the-5-minute-garden-review',
     name: 'The 5-Minute Garden',
     category: 'Backyard Gardening & Herbs',
-    badge: 'Small Space',
+    badge: 'Best Compact Space Garden',
     format: 'Digital Ebook · Urban Gardening',
+    deliveryType: 'digital',
+    bestFor: 'Busy families and urban beginners growing food in compact spaces',
+    notFor: 'Large-acreage farmers looking for commercial crop manuals',
+    pros: ['Focused on low daily upkeep for busy schedules', 'Adaptable to balconies, patios, and small backyards', 'Instant digital download with zero shipping wait'],
+    cons: ['Does not include physical seeds or containers', 'Harvest volume scales with available container space and sunlight'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_4776295/image/product/RPALKEVF.png',
     summary: 'Digital gardening system aimed at beginners, urban preppers, and families wanting to grow fresh food in compact spaces with low daily upkeep.',
     highlights: ['Streamlined daily routine for busy households', 'Adaptable to patios, balconies, and compact backyards', 'Check digital download format and refund terms on the official page'],
@@ -111,6 +142,11 @@ const PRODUCTS = [
     category: 'Home Preparedness & Survival',
     badge: 'Physical Kit',
     format: 'Deliverable Kit · Home Security',
+    deliveryType: 'physical',
+    bestFor: 'Homeowners seeking a physical emergency property-readiness deliverable',
+    notFor: 'Readers looking for a gardening or general homesteading book',
+    pros: ['Physical preparedness deliverable shipped directly from vendor', 'Focused specifically on home emergency contingency planning', 'Direct manufacturer order page and support'],
+    cons: ['Requires physical shipping and storage space', 'Confirm exact kit inventory and local laws before ordering'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_4214548/image/product/UT366CTB.png',
     summary: 'Physical emergency preparedness deliverable kit designed for homeowners focused on property readiness and emergency contingency planning.',
     highlights: ['Physical kit shipped directly from the official vendor', 'Focused on practical emergency and home preparedness', 'Inspect full kit contents and shipping policy on the official website'],
@@ -120,8 +156,13 @@ const PRODUCTS = [
     slug: 'davids-shield-emp-preparedness-review',
     name: "David's Shield Preparedness Book",
     category: 'Home Preparedness & Survival',
-    badge: 'Printed Book',
+    badge: 'Best Grid-Outage Manual',
     format: 'Printed Book · Grid Readiness',
+    deliveryType: 'physical',
+    bestFor: 'Preparedness planners focused on EMP and extended grid-outage readiness',
+    notFor: 'Readers looking for everyday backyard gardening or woodworking plans',
+    pros: ['Hard-copy printed format usable during power outages', 'Targeted toward protecting essential household electronics and routines', 'Offline emergency reference shelf addition'],
+    cons: ['Niche focus on grid-collapse scenarios rather than general homesteading', 'Requires shipping time for physical book delivery'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_1597879/image/product/3I4SOCGG.png',
     summary: 'Hard-copy survival and grid-collapse readiness handbook centered on EMP preparedness and protecting essential household electronics.',
     highlights: ['Printed manual readable without power or internet access', 'Focused on power-grid disruption and EMP preparedness basics', 'Review chapter overview and return policy on the official site'],
@@ -131,8 +172,13 @@ const PRODUCTS = [
     slug: 'easy-diy-power-plan-review',
     name: 'Easy DIY Power Plan',
     category: 'Off-Grid Water & Power',
-    badge: 'Backup Energy',
+    badge: 'Best DIY Backup Power Guide',
     format: 'Digital Ebook · DIY Power',
+    deliveryType: 'digital',
+    bestFor: 'DIY-minded homeowners exploring off-grid backup energy concepts',
+    notFor: 'Buyers who prefer plug-and-play commercial battery stations with zero assembly',
+    pros: ['Instant digital access to DIY backup power concepts', 'Tailored for workshop, solar, and preparedness audiences', 'No waiting for physical shipping'],
+    cons: ['Requires sourcing separate hardware components and safe electrical handling', 'Always verify local electrical safety codes before building'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_3570308/image/product/QQ40O3CI.jpg',
     summary: 'Digital DIY green-energy and backup power planning guide built for homeowners interested in off-grid electricity projects and emergency power resilience.',
     highlights: ['Covers DIY backup power concepts for home and workshop', 'Digital blueprint format for immediate download', 'Verify materials list and safety requirements on the official site'],
@@ -144,6 +190,11 @@ const PRODUCTS = [
     category: 'Off-Grid Water & Power',
     badge: 'Printed Book',
     format: 'Printed Book · Water Converter',
+    deliveryType: 'physical',
+    bestFor: 'Preppers wanting a printed DIY atmospheric water-converter manual',
+    notFor: 'Users wanting a ready-made commercial filtration appliance out of the box',
+    pros: ['Printed book format ready for offline emergency reference', 'Step-by-step DIY concept tailored to off-grid water resilience', 'Direct official vendor checkout'],
+    cons: ['Requires separate materials to assemble any DIY build', 'Performance varies significantly with ambient humidity'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_982345/image/product/XDV2K95Z.png',
     summary: 'Printed off-grid water guide presenting a DIY atmospheric water-converter concept for emergency preparedness and self-reliant households.',
     highlights: ['Physical book tailored to emergency water resilience', 'Geared toward preppers and off-grid homesteaders', 'Check official vendor page for materials overview and guarantee'],
@@ -153,8 +204,13 @@ const PRODUCTS = [
     slug: 'aqua-tower-diy-water-guide-review',
     name: 'Aqua Tower DIY Water Guide',
     category: 'Off-Grid Water & Power',
-    badge: 'Digital Guide',
+    badge: 'Best Digital Water Guide',
     format: 'Digital Download · Off-Grid Water',
+    deliveryType: 'digital',
+    bestFor: 'Homeowners wanting instant digital access to DIY water collection concepts',
+    notFor: 'Buyers who specifically want a physical printed hardcover mailed to them',
+    pros: ['Instant digital download for immediate DIY planning', 'Focused on drought preparedness and household water backup', 'Zero shipping fees or transit delays'],
+    cons: ['Digital-only format unless printed at home', 'Requires sourcing materials separately based on your setup'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_5823371/image/product/CXUEK5LF.png',
     summary: 'Digital off-grid water-generation guide designed for homesteaders and preparedness-minded households looking for DIY water storage and collection concepts.',
     highlights: ['Instant digital download for DIY off-grid planning', 'Focused on household water resilience during dry spells', 'Confirm build scope and refund policy on the official checkout'],
@@ -166,6 +222,11 @@ const PRODUCTS = [
     category: 'Backyard Gardening & Herbs',
     badge: '260-Page Book',
     format: 'Printed Book · Herbal Gardening',
+    deliveryType: 'physical',
+    bestFor: 'Gardeners wanting a 260-page physical reference on growing traditional herbs',
+    notFor: 'Readers seeking medical treatment advice or instant digital-only eBooks',
+    pros: ['Substantial 260-page physical gardening reference book', 'Covers backyard cultivation and traditional herbal preparations', 'Great offline companion alongside a backyard seed kit'],
+    cons: ['Does not include physical seeds', 'Informational reference only — not a substitute for clinical medical care'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_1762694/image/product/PDIBR76E.png',
     summary: '260-page printed book focused on cultivating traditional backyard herbs and preparing practical herbal infusions and household applications.',
     highlights: ['Comprehensive 260-page physical reference book', 'Covers backyard cultivation of common traditional herbs', 'Informational gardening reference — verify shipping on official page'],
@@ -177,6 +238,11 @@ const PRODUCTS = [
     category: 'Backyard Gardening & Herbs',
     badge: 'Food Resilience',
     format: 'Digital Ebook · Micro-Farming',
+    deliveryType: 'digital',
+    bestFor: 'Households exploring compact micro-farming for steady food backup',
+    notFor: 'Traditional row-crop gardeners looking for printed botanical books',
+    pros: ['Tailored for compact footprints and small-space food backup', 'Instant digital access immediately after order', 'Useful for emergency food-resilience planning'],
+    cons: ['Requires separate growing supplies and consistent upkeep', 'Digital format only'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_1907278/image/product/9JT3SKMD.png',
     summary: 'Digital home food-production guide presenting compact growing methods designed to help households build steady backyard or small-space food reserves.',
     highlights: ['Designed for compact home food production', 'Digital guide accessible immediately after checkout', 'Review space and supply requirements on the official site'],
@@ -188,6 +254,11 @@ const PRODUCTS = [
     category: 'Home Preparedness & Survival',
     badge: 'Print + Digital',
     format: 'Book + Digital · Homesteading',
+    deliveryType: 'hybrid',
+    bestFor: 'Beginners wanting both a physical reference book and digital access',
+    notFor: 'Readers looking strictly for woodworking plans or seed kits',
+    pros: ['Combines physical book durability with digital convenience', 'Covers foundational self-reliance and homesteading skills', 'Practical all-in-one preparedness starter manual'],
+    cons: ['General overview rather than deep specialization in one craft', 'Verify current bundle terms on the official website'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_2720223/image/product/QSISNW0O.png',
     summary: 'Physical and digital homesteading reference covering self-reliant skills, property preparedness, and foundational off-grid living habits.',
     highlights: ['Combines printed reference copy with digital access', 'Covers practical homesteading and preparedness fundamentals', 'Verify current bundle details on the official vendor website'],
@@ -199,6 +270,11 @@ const PRODUCTS = [
     category: 'Home Preparedness & Survival',
     badge: 'Frontier Skills',
     format: 'Printed Book · Self-Reliance',
+    deliveryType: 'physical',
+    bestFor: 'Readers interested in historical frontier self-reliance and food preservation',
+    notFor: 'Modern solar/electronics DIYers looking for electrical schematics',
+    pros: ['Printed offline manual for emergency reference shelves', 'Covers traditional frontier skills and low-tech preservation concepts', 'Complements modern preparedness plans well'],
+    cons: ['Historical/low-tech focus rather than modern off-grid electronics', 'Requires physical delivery time'],
     image: 'https://www.digistore24-app.com/pb/img/merchant_980730/image/product/YGJF2J6J.png',
     summary: 'Printed frontier self-reliance and preparedness handbook covering historical survival skills, food preservation concepts, and household readiness.',
     highlights: ['Inspired by traditional frontier self-reliance practices', 'Printed offline format for emergency reference shelves', 'Check current edition and refund terms on the official page'],
@@ -206,9 +282,25 @@ const PRODUCTS = [
   }
 ];
 
+const COMPARISONS = [
+  ['josephs-well-water-guide-review', 'water-freedom-system-review'],
+  ['josephs-well-water-guide-review', 'aqua-tower-diy-water-guide-review'],
+  ['easy-diy-power-plan-review', 'davids-shield-emp-preparedness-review'],
+  ['medicinal-garden-kit-review', 'backyard-healing-herbs-book-review'],
+  ['the-self-sufficient-backyard-review', 'the-5-minute-garden-review'],
+  ['the-5-minute-garden-review', 'pocket-farm-food-system-review'],
+  ['beginners-guide-to-woodworking-hand-tools-review', 'teds-woodworking-plans-review'],
+  ['homesteaders-handbook-review', 'lost-frontier-handbook-review']
+].map(([slugA, slugB]) => {
+  const a = PRODUCTS.find((p) => p.slug === slugA);
+  const b = PRODUCTS.find((p) => p.slug === slugB);
+  const shortA = slugA.replace(/-review$/, '');
+  const shortB = slugB.replace(/-review$/, '');
+  return { slug: `compare-${shortA}-vs-${shortB}`, a, b };
+}).filter((c) => c.a && c.b);
+
 const UPDATED_AT = new Date().toISOString().split('T')[0];
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
 const extraArticles = fs.existsSync('articles.json') ? JSON.parse(fs.readFileSync('articles.json', 'utf8')) : [];
 
 const cssVars = `:root{
@@ -225,7 +317,7 @@ const cssVars = `:root{
   --color-highlight:${THEME.colors.highlight};
 }`;
 
-const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYPE html>
+const layout = (title, desc, canonical, bodyHtml, extraSchema = '', stickyBar = '') => `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -264,7 +356,7 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
   <script async src="https://www.googletagmanager.com/gtag/js?id=${THEME.ga4Id}"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${THEME.ga4Id}');</script>
 </head>
-<body class="antialiased">
+<body class="antialiased ${stickyBar ? 'pb-20 md:pb-0' : ''}">
   <header class="sticky top-0 z-50 bg-[var(--color-surface)] border-b border-[var(--color-border)] shadow-sm">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
       <a href="/" class="font-extrabold text-xl tracking-tight text-[var(--color-primary)]">🌲 ${esc(THEME.siteName)}</a>
@@ -272,9 +364,10 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
         <input id="searchBox" type="search" placeholder="Search DIY plans, homestead books, off-grid guides..." class="w-full pl-4 pr-4 py-2 text-sm border border-[var(--color-border)] rounded-full bg-[var(--color-background)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
       </div>
       <nav class="flex items-center gap-4 text-xs font-semibold text-[var(--color-muted)]">
-        <a href="/#catalog" class="hover:text-[var(--color-primary)]">Reviews</a>
-        <a href="/#guides" class="hover:text-[var(--color-primary)]">DIY Guides</a>
-        <a href="/disclosure" class="hover:text-[var(--color-primary)]">Disclosure</a>
+        <a href="/#top-picks" class="hover:text-[var(--color-primary)]">Top Picks</a>
+        <a href="/#comparisons" class="hover:text-[var(--color-primary)]">Comparisons</a>
+        <a href="/#finder" class="hover:text-[var(--color-primary)]">Finder</a>
+        <a href="/#guides" class="hover:text-[var(--color-primary)]">Guides</a>
       </nav>
     </div>
     <div class="border-t border-[var(--color-border)] bg-[var(--color-surface)]">
@@ -285,6 +378,7 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6">${bodyHtml}</main>
+  ${stickyBar}
 
   <footer class="bg-[var(--color-surface)] border-t border-[var(--color-border)] mt-12 py-10 text-xs text-[var(--color-muted)]">
     <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-3 gap-8">
@@ -330,6 +424,24 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '') => `<!DOCTYP
 </body>
 </html>`;
 
+const TOP_PICKS = PRODUCTS.slice(0, 6);
+
+const finderScript = `<script>
+  const FINDER_DATA = ${JSON.stringify(PRODUCTS.map((p) => ({
+    slug: p.slug, name: p.name, category: p.category, badge: p.badge, format: p.format, deliveryType: p.deliveryType, bestFor: p.bestFor, url: p.url
+  })))};
+  function runFinder() {
+    const goal = document.getElementById('fGoal')?.value || 'All';
+    const fmt = document.getElementById('fFormat')?.value || 'all';
+    let matches = FINDER_DATA.filter(p => (goal === 'All' || p.category === goal) && (fmt === 'all' || p.deliveryType === fmt || (fmt === 'physical' && p.deliveryType === 'hybrid') || (fmt === 'digital' && p.deliveryType === 'hybrid')));
+    if (!matches.length) matches = FINDER_DATA.filter(p => goal === 'All' || p.category === goal);
+    const out = document.getElementById('finderResults');
+    if (!out) return;
+    out.innerHTML = matches.slice(0, 3).map(p => '<div class="bg-white border border-[var(--color-border)] rounded-xl p-4 flex flex-col justify-between"><div><span class="text-[11px] font-bold uppercase text-[var(--color-primary)]">' + p.badge + '</span><h3 class="font-bold text-sm mt-1">' + p.name + '</h3><p class="text-xs text-stone-600 mt-1">' + p.bestFor + '</p></div><div class="mt-3 flex gap-2"><a href="/' + p.slug + '" class="flex-1 text-center text-xs font-semibold border border-[var(--color-border)] py-1.5 rounded-lg hover:bg-stone-50">Review</a><a href="' + p.url + '" rel="nofollow sponsored" target="_blank" class="flex-1 text-center text-xs font-semibold btn-primary py-1.5 rounded-lg">Official Site →</a></div></div>').join('');
+  }
+  document.addEventListener('DOMContentLoaded', runFinder);
+</script>`;
+
 const guidesSection = extraArticles.length ? `
   <section id="guides" class="mb-10">
     <div class="flex items-center justify-between mb-4">
@@ -348,33 +460,118 @@ const guidesSection = extraArticles.length ? `
     </div>
   </section>` : '';
 
+// VARIANT A: Wirecutter Split Hero + Above-the-Fold Quick Comparison Matrix
 const homeHtml = `
-  <section class="grid lg:grid-cols-3 gap-5 mb-10">
-    <a href="/${PRODUCTS[0].slug}" class="lg:col-span-2 relative rounded-2xl overflow-hidden shadow-md group min-h-[300px] flex items-end bg-stone-900">
-      <img src="${PRODUCTS[0].image}" alt="${esc(PRODUCTS[0].name)}" class="absolute inset-0 w-full h-full object-contain p-8 opacity-90 group-hover:scale-105 transition duration-500" />
-      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/95 via-stone-950/55 to-transparent"></div>
-      <div class="relative p-6 text-white">
-        <span class="inline-block bg-[var(--color-primary)] text-xs font-bold px-2.5 py-1 rounded mb-2">${esc(PRODUCTS[0].category)}</span>
-        <h1 class="text-2xl sm:text-4xl font-extrabold mb-2">Off-Grid Homestead, Gardening &amp; DIY Reviews (2026)</h1>
-        <p class="text-sm text-stone-200 max-w-xl">Independent overviews of top-searched US homesteading books, backyard seed kits, woodworking blueprints, and home preparedness guides.</p>
+  <section class="grid lg:grid-cols-12 gap-6 mb-10 items-stretch">
+    <div class="lg:col-span-7 bg-stone-900 text-white rounded-2xl p-7 sm:p-9 flex flex-col justify-between shadow-md">
+      <div>
+        <span class="inline-block bg-[var(--color-primary)] text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4">2026 Independent Buyer Matrix · Verified Official Sources</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-3">Best Off-Grid, Gardening &amp; DIY Guides Compared (2026)</h1>
+        <p class="text-sm sm:text-base text-stone-300 leading-relaxed mb-6">Side-by-side overviews of ${PRODUCTS.length} homesteading books, backyard seed kits, woodworking blueprints, and preparedness manuals — with honest trade-offs and direct publisher links.</p>
       </div>
-    </a>
-    <div class="grid gap-4">
-      ${PRODUCTS.slice(1, 3).map((p) => `
-      <a href="/${p.slug}" class="relative rounded-2xl overflow-hidden shadow-sm group min-h-[140px] flex items-end bg-stone-900">
-        <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" class="absolute inset-0 w-full h-full object-contain p-4 opacity-90 group-hover:scale-105 transition duration-500" />
-        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/95 via-stone-950/50 to-transparent"></div>
-        <div class="relative p-4 text-white">
-          <span class="text-[11px] font-bold uppercase text-emerald-300">${esc(p.badge)} · ${esc(p.category)}</span>
-          <h2 class="text-lg font-bold">${esc(p.name)} Review</h2>
+      <div class="flex flex-wrap gap-3">
+        <a href="#top-picks" class="btn-primary text-sm font-bold px-5 py-2.5 rounded-lg">Jump to Comparison Table ↓</a>
+        <a href="#finder" class="bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-5 py-2.5 rounded-lg">Use 3-Click Guide Finder</a>
+      </div>
+    </div>
+    <div class="lg:col-span-5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--color-primary)] mb-3">Editor's Quick Picks by Use Case</div>
+      <div class="space-y-3">
+        ${PRODUCTS.slice(0, 3).map((p) => `
+        <div class="flex items-center gap-3 p-2.5 rounded-xl border border-[var(--color-border)] hover:border-[var(--color-primary)] transition">
+          <img src="${p.image}" alt="${esc(p.name)}" class="w-14 h-14 object-contain bg-white rounded-lg p-1 border border-[var(--color-border)] shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="text-[11px] font-bold text-[var(--color-accent)]">${esc(p.badge)}</div>
+            <a href="/${p.slug}" class="font-bold text-sm block truncate hover:text-[var(--color-primary)]">${esc(p.name)}</a>
+            <div class="text-[11px] text-[var(--color-muted)] truncate">${esc(p.format)}</div>
+          </div>
+          <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">Official →</a>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section id="top-picks" class="mb-10 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-sm overflow-hidden">
+    <div class="p-5 border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="text-xl font-extrabold">Quick Comparison Table — Top Picks (2026)</h2>
+        <p class="text-xs text-[var(--color-muted)]">Verified attributes only (no invented ratings or prices). Always check current pricing on the official vendor page.</p>
+      </div>
+      <span class="text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-highlight)] px-3 py-1 rounded-full">Updated ${UPDATED_AT}</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-stone-50 text-xs uppercase text-[var(--color-muted)] border-b border-[var(--color-border)]">
+          <tr>
+            <th class="py-3 px-4">Guide / Kit</th>
+            <th class="py-3 px-4">Decision Badge</th>
+            <th class="py-3 px-4">Format</th>
+            <th class="py-3 px-4">Best For</th>
+            <th class="py-3 px-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--color-border)]">
+          ${TOP_PICKS.map((p) => `
+          <tr class="hover:bg-stone-50/70">
+            <td class="py-3 px-4 font-bold">
+              <a href="/${p.slug}" class="flex items-center gap-3 hover:text-[var(--color-primary)]">
+                <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" class="w-10 h-10 object-contain rounded border border-[var(--color-border)] bg-white p-1 shrink-0" />
+                <span>${esc(p.name)}</span>
+              </a>
+            </td>
+            <td class="py-3 px-4"><span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-2.5 py-1 rounded-full">${esc(p.badge)}</span></td>
+            <td class="py-3 px-4 text-xs text-[var(--color-muted)]">${esc(p.format)}</td>
+            <td class="py-3 px-4 text-xs text-stone-700 max-w-xs">${esc(p.bestFor)}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <a href="/${p.slug}" class="text-xs font-semibold text-[var(--color-primary)] hover:underline mr-3">Review</a>
+              <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-3 py-1.5 rounded-lg inline-block">Official Site →</a>
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="finder" class="mb-10 bg-[var(--color-highlight)] border border-emerald-200 rounded-2xl p-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+      <div>
+        <h2 class="text-lg font-extrabold text-[var(--color-primary-dark)]">Interactive Homestead &amp; DIY Guide Finder</h2>
+        <p class="text-xs text-stone-600">Select your main focus and preferred format to match the right verified resources from our catalog.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <select id="fGoal" onchange="runFinder()" class="text-xs font-semibold bg-white border border-[var(--color-border)] rounded-lg px-3 py-2">
+          <option value="All">Any Goal / Category</option>
+          ${CATEGORIES.slice(1).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+        </select>
+        <select id="fFormat" onchange="runFinder()" class="text-xs font-semibold bg-white border border-[var(--color-border)] rounded-lg px-3 py-2">
+          <option value="all">Any Format (Physical or Digital)</option>
+          <option value="physical">Printed Book / Physical Kit</option>
+          <option value="digital">Instant Digital Download / Ebook</option>
+        </select>
+      </div>
+    </div>
+    <div id="finderResults" class="grid sm:grid-cols-3 gap-4"></div>
+  </section>
+
+  <section id="comparisons" class="mb-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-extrabold border-l-4 border-[var(--color-accent)] pl-3">Head-to-Head Comparisons (${COMPARISONS.length} Side-by-Side Matchups)</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      ${COMPARISONS.map((c) => `
+      <a href="/${c.slug}" class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-4 shadow-sm hover:border-[var(--color-primary)] transition flex flex-col justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-accent)]">Head-to-Head · ${esc(c.a.category)}</span>
+          <h3 class="text-sm font-bold mt-1 text-[var(--color-text)]">${esc(c.a.name)} <span class="text-[var(--color-primary)]">vs</span> ${esc(c.b.name)}</h3>
         </div>
+        <span class="mt-3 text-xs font-bold text-[var(--color-primary)]">Compare side by side →</span>
       </a>`).join('')}
     </div>
   </section>
 
   <section id="catalog" class="mb-10">
     <div class="flex items-center justify-between mb-4">
-      <h2 class="text-xl font-extrabold border-l-4 border-[var(--color-primary)] pl-3">Featured Homestead &amp; DIY Reviews (${PRODUCTS.length} Verified Guides &amp; Kits)</h2>
+      <h2 class="text-xl font-extrabold border-l-4 border-[var(--color-primary)] pl-3">All Homestead &amp; DIY Reviews (${PRODUCTS.length} Verified Guides &amp; Kits)</h2>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       ${PRODUCTS.map((p) => `
@@ -397,12 +594,15 @@ const homeHtml = `
       </article>`).join('')}
     </div>
   </section>
-  ${guidesSection}`;
+  ${guidesSection}
+  ${finderScript}`;
 
 fs.writeFileSync(path.join(outDir, 'index.html'), layout(`${THEME.siteName} — Off-Grid, Gardening & Woodworking Reviews (2026)`, THEME.tagline, '/', homeHtml));
 
+// INDIVIDUAL PRODUCT REVIEW PAGES (with Quick Verdict, Pros & Cons, Spec Table, Comparisons, Sticky Mobile CTA)
 for (const p of PRODUCTS) {
   const related = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
+  const prodComparisons = COMPARISONS.filter((c) => c.a.slug === p.slug || c.b.slug === p.slug);
   const schema = `<script type="application/ld+json">${JSON.stringify([
     { '@context': 'https://schema.org', '@type': 'Product', name: p.name, category: p.category, image: p.image, description: p.summary },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -417,6 +617,14 @@ for (const p of PRODUCTS) {
     ]}
   ])}</script>`;
 
+  const stickyBar = `<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-[var(--color-border)] px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <div class="text-[10px] font-bold uppercase text-[var(--color-primary)]">${esc(p.badge)}</div>
+      <div class="text-xs font-extrabold truncate">${esc(p.name)}</div>
+    </div>
+    <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-4 py-2.5 rounded-lg shrink-0">Official Site →</a>
+  </div>`;
+
   const detailHtml = `
     <nav class="text-xs text-[var(--color-muted)] mb-4"><a href="/" class="hover:text-[var(--color-primary)]">Home</a> › <span>${esc(p.category)}</span> › <strong>${esc(p.name)}</strong></nav>
     <article class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto shadow-sm">
@@ -425,7 +633,7 @@ for (const p of PRODUCTS) {
           <img src="${p.image}" alt="${esc(p.name)}" class="max-h-56 object-contain" />
         </div>
         <div>
-          <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">${esc(p.category)} · ${esc(p.format)}</span>
+          <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">${esc(p.badge)} · ${esc(p.format)}</span>
           <h1 class="text-3xl font-extrabold mb-3">${esc(p.name)} Review (2026)</h1>
           <p class="text-sm text-[var(--color-muted)] mb-5 leading-relaxed">${esc(p.summary)}</p>
           <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="inline-block btn-primary font-bold px-6 py-3 rounded-lg">Visit Official Publisher Page →</a>
@@ -433,17 +641,48 @@ for (const p of PRODUCTS) {
         </div>
       </div>
 
-      <section class="mb-8">
-        <h2 class="text-xl font-bold mb-3">Key Overview Highlights</h2>
-        <ul class="list-disc pl-5 space-y-2 text-sm text-stone-700">
-          ${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}
-        </ul>
+      <section class="mb-8 bg-[var(--color-highlight)] border border-emerald-200 rounded-xl p-5">
+        <h2 class="text-base font-extrabold text-[var(--color-primary-dark)] mb-2">Quick Editorial Verdict</h2>
+        <div class="grid sm:grid-cols-3 gap-4 text-xs text-stone-700">
+          <div><strong class="block text-stone-900 mb-1">Best For</strong>${esc(p.bestFor)}</div>
+          <div><strong class="block text-stone-900 mb-1">Not Ideal For</strong>${esc(p.notFor)}</div>
+          <div><strong class="block text-stone-900 mb-1">Verified Format</strong>${esc(p.format)}</div>
+        </div>
       </section>
 
-      <section class="mb-8 bg-stone-50 border border-[var(--color-border)] rounded-xl p-5">
-        <h2 class="text-lg font-bold mb-2">Practical Buyer &amp; Safety Checklist</h2>
-        <p class="text-sm text-stone-600 leading-relaxed">Before purchasing any DIY blueprint, off-grid guide, or physical preparedness kit, confirm the format (printed vs. digital), required tools or materials, local municipal rules, and official refund policy directly on the vendor page. This review is informational only.</p>
+      <section class="mb-8 grid sm:grid-cols-2 gap-5">
+        <div class="border border-emerald-200 bg-emerald-50/40 rounded-xl p-5">
+          <h2 class="text-base font-bold text-emerald-900 mb-3">Key Strengths (Pros)</h2>
+          <ul class="space-y-2 text-sm text-stone-700">${p.pros.map((x) => `<li class="flex gap-2"><span class="text-emerald-700 font-bold">✓</span><span>${esc(x)}</span></li>`).join('')}</ul>
+        </div>
+        <div class="border border-amber-200 bg-amber-50/40 rounded-xl p-5">
+          <h2 class="text-base font-bold text-amber-900 mb-3">Considerations (Trade-Offs)</h2>
+          <ul class="space-y-2 text-sm text-stone-700">${p.cons.map((x) => `<li class="flex gap-2"><span class="text-amber-700 font-bold">•</span><span>${esc(x)}</span></li>`).join('')}</ul>
+        </div>
       </section>
+
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">Verified Product Specifications</h2>
+        <div class="overflow-hidden border border-[var(--color-border)] rounded-xl">
+          <table class="w-full text-sm">
+            <tbody class="divide-y divide-[var(--color-border)]">
+              <tr><th class="bg-stone-50 text-left py-2.5 px-4 w-44 text-xs uppercase text-[var(--color-muted)]">Product Name</th><td class="py-2.5 px-4 font-semibold">${esc(p.name)}</td></tr>
+              <tr><th class="bg-stone-50 text-left py-2.5 px-4 text-xs uppercase text-[var(--color-muted)]">Category</th><td class="py-2.5 px-4">${esc(p.category)}</td></tr>
+              <tr><th class="bg-stone-50 text-left py-2.5 px-4 text-xs uppercase text-[var(--color-muted)]">Format</th><td class="py-2.5 px-4">${esc(p.format)}</td></tr>
+              <tr><th class="bg-stone-50 text-left py-2.5 px-4 text-xs uppercase text-[var(--color-muted)]">Editorial Tag</th><td class="py-2.5 px-4">${esc(p.badge)}</td></tr>
+              <tr><th class="bg-stone-50 text-left py-2.5 px-4 text-xs uppercase text-[var(--color-muted)]">Official Order Page</th><td class="py-2.5 px-4"><a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="text-[var(--color-primary)] font-semibold hover:underline">Verify latest pricing &amp; guarantee on official site →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      ${prodComparisons.length ? `
+      <section class="mb-8 bg-stone-50 border border-[var(--color-border)] rounded-xl p-5">
+        <h2 class="text-base font-bold mb-3">Compare ${esc(p.name)} Side by Side</h2>
+        <div class="flex flex-wrap gap-2">
+          ${prodComparisons.map((c) => `<a href="/${c.slug}" class="text-xs font-bold bg-white border border-[var(--color-border)] px-3 py-2 rounded-lg hover:border-[var(--color-primary)] text-[var(--color-primary)]">${esc(c.a.name)} vs ${esc(c.b.name)} →</a>`).join('')}
+        </div>
+      </section>` : ''}
 
       <section class="mb-8">
         <h2 class="text-xl font-bold mb-3">Frequently Asked Questions</h2>
@@ -477,7 +716,76 @@ for (const p of PRODUCTS) {
       </section>` : ''}
     </article>`;
 
-  fs.writeFileSync(path.join(outDir, `${p.slug}.html`), layout(`${p.name} Review (2026) — Overview & Official Info | ${THEME.siteName}`, p.summary, `/${p.slug}.html`, detailHtml, schema));
+  fs.writeFileSync(path.join(outDir, `${p.slug}.html`), layout(`${p.name} Review (2026) — Overview & Official Info | ${THEME.siteName}`, p.summary, `/${p.slug}.html`, detailHtml, schema, stickyBar));
+}
+
+// AUTOMATIC HEAD-TO-HEAD "A vs B" COMPARISON PAGES
+for (const c of COMPARISONS) {
+  const { a, b } = c;
+  const title = `${a.name} vs ${b.name} (2026) — Side-by-Side Comparison`;
+  const desc = `Compare ${a.name} (${a.format}) vs ${b.name} (${b.format}): key differences, format, pros, trade-offs, and who each option fits best.`;
+  const schema = `<script type="application/ld+json">${JSON.stringify([
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${THEME.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${THEME.siteUrl}/#comparisons` },
+      { '@type': 'ListItem', position: 3, name: `${a.name} vs ${b.name}`, item: `${THEME.siteUrl}/${c.slug}` }
+    ]},
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: `What is the main difference between ${a.name} and ${b.name}?`, acceptedAnswer: { '@type': 'Answer', text: `${a.name} (${a.format}) is best for ${a.bestFor.toLowerCase()}, while ${b.name} (${b.format}) is best for ${b.bestFor.toLowerCase()}.` } },
+      { '@type': 'Question', name: `Where can I check current prices for both ${a.name} and ${b.name}?`, acceptedAnswer: { '@type': 'Answer', text: `Always check the official publisher websites linked in the comparison table for up-to-date pricing, shipping, and refund terms.` } }
+    ]}
+  ])}</script>`;
+
+  const vsHtml = `
+    <nav class="text-xs text-[var(--color-muted)] mb-4"><a href="/" class="hover:text-[var(--color-primary)]">Home</a> › <a href="/#comparisons" class="hover:text-[var(--color-primary)]">Comparisons</a> › <strong>${esc(a.name)} vs ${esc(b.name)}</strong></nav>
+    <article class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto shadow-sm">
+      <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">Side-by-Side Comparison · ${esc(a.category)}</span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold mb-3">${esc(a.name)} vs ${esc(b.name)} (2026)</h1>
+      <p class="text-sm text-[var(--color-muted)] mb-6 leading-relaxed">Deciding between <strong>${esc(a.name)}</strong> and <strong>${esc(b.name)}</strong>? Below is a factual side-by-side breakdown of format, ideal use case, and verified highlights so you can pick the right fit.</p>
+
+      <div class="overflow-x-auto border border-[var(--color-border)] rounded-xl mb-8">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-stone-50 border-b border-[var(--color-border)]">
+            <tr>
+              <th class="py-3 px-4 text-xs uppercase text-[var(--color-muted)] w-36">Attribute</th>
+              <th class="py-3 px-4 font-bold">${esc(a.name)}</th>
+              <th class="py-3 px-4 font-bold">${esc(b.name)}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--color-border)]">
+            <tr>
+              <th class="py-3 px-4 bg-stone-50 text-xs uppercase text-[var(--color-muted)]">Preview</th>
+              <td class="py-3 px-4"><img src="${a.image}" alt="${esc(a.name)}" class="h-24 object-contain" /></td>
+              <td class="py-3 px-4"><img src="${b.image}" alt="${esc(b.name)}" class="h-24 object-contain" /></td>
+            </tr>
+            <tr><th class="py-3 px-4 bg-stone-50 text-xs uppercase text-[var(--color-muted)]">Badge</th><td class="py-3 px-4 font-semibold text-[var(--color-primary)]">${esc(a.badge)}</td><td class="py-3 px-4 font-semibold text-[var(--color-primary)]">${esc(b.badge)}</td></tr>
+            <tr><th class="py-3 px-4 bg-stone-50 text-xs uppercase text-[var(--color-muted)]">Format</th><td class="py-3 px-4">${esc(a.format)}</td><td class="py-3 px-4">${esc(b.format)}</td></tr>
+            <tr><th class="py-3 px-4 bg-stone-50 text-xs uppercase text-[var(--color-muted)]">Best For</th><td class="py-3 px-4">${esc(a.bestFor)}</td><td class="py-3 px-4">${esc(b.bestFor)}</td></tr>
+            <tr><th class="py-3 px-4 bg-stone-50 text-xs uppercase text-[var(--color-muted)]">Trade-Off</th><td class="py-3 px-4 text-stone-600">${esc(a.cons[0])}</td><td class="py-3 px-4 text-stone-600">${esc(b.cons[0])}</td></tr>
+            <tr>
+              <th class="py-3 px-4 bg-stone-50 text-xs uppercase text-[var(--color-muted)]">Official Site</th>
+              <td class="py-3 px-4"><a href="${esc(a.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-4 py-2 rounded-lg inline-block">Visit ${esc(a.name)} →</a></td>
+              <td class="py-3 px-4"><a href="${esc(b.url)}" rel="nofollow sponsored" target="_blank" class="btn-primary text-xs font-bold px-4 py-2 rounded-lg inline-block">Visit ${esc(b.name)} →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 mb-6">
+        <div class="border border-[var(--color-border)] rounded-xl p-5">
+          <h2 class="text-base font-bold mb-2">Choose ${esc(a.name)} if...</h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700">${a.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+          <a href="/${a.slug}" class="inline-block mt-4 text-xs font-bold text-[var(--color-primary)] hover:underline">Read full ${esc(a.name)} review →</a>
+        </div>
+        <div class="border border-[var(--color-border)] rounded-xl p-5">
+          <h2 class="text-base font-bold mb-2">Choose ${esc(b.name)} if...</h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700">${b.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+          <a href="/${b.slug}" class="inline-block mt-4 text-xs font-bold text-[var(--color-primary)] hover:underline">Read full ${esc(b.name)} review →</a>
+        </div>
+      </div>
+    </article>`;
+
+  fs.writeFileSync(path.join(outDir, `${c.slug}.html`), layout(`${title} | ${THEME.siteName}`, desc, `/${c.slug}.html`, vsHtml, schema));
 }
 
 for (const a of extraArticles) {
@@ -487,20 +795,21 @@ for (const a of extraArticles) {
       <h1 class="text-3xl font-extrabold mb-3">${esc(a.title)}</h1>
       <p class="text-xs text-stone-400 mb-6">Published ${esc(a.publishedAt)} · Editorial DIY Guide</p>
       <div class="space-y-4 text-stone-700 leading-relaxed">${a.html}</div>
-      <div class="mt-8 pt-6 border-t border-[var(--color-border)]">
-        <a href="/#catalog" class="inline-block btn-primary font-bold px-5 py-2.5 rounded-lg text-sm">Browse All ${PRODUCTS.length} Homestead &amp; DIY Reviews →</a>
+      <div class="mt-8 pt-6 border-t border-[var(--color-border)] flex flex-wrap gap-3">
+        <a href="/#top-picks" class="inline-block btn-primary font-bold px-5 py-2.5 rounded-lg text-sm">See 2026 Quick Comparison Table →</a>
+        <a href="/#comparisons" class="inline-block border border-[var(--color-border)] font-bold px-5 py-2.5 rounded-lg text-sm hover:bg-stone-50">Browse Head-to-Head Matchups</a>
       </div>
     </article>`));
 }
 
-fs.writeFileSync(path.join(outDir, 'disclosure.html'), layout(`Affiliate Disclosure | ${THEME.siteName}`, 'Affiliate transparency disclosure', '/disclosure.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto space-y-3"><h1 class="text-2xl font-bold">Affiliate Disclosure</h1><p class="text-stone-600 text-sm leading-relaxed">${esc(THEME.siteName)} participates in affiliate marketing programs (including Digistore24). When you click a link to an official publisher or vendor page and complete a purchase, we may earn a commission at no additional cost to you. We never invent prices, discounts, or unverified claims.</p></section>`));
+fs.writeFileSync(path.join(outDir, 'disclosure.html'), layout(`Affiliate Disclosure | ${THEME.siteName}`, 'Affiliate transparency disclosure', '/disclosure.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto space-y-3"><h1 class="text-2xl font-bold">Affiliate Disclosure</h1><p class="text-stone-600 text-sm leading-relaxed">${esc(THEME.siteName)} participates in affiliate marketing programs (including Digistore24). When you click a link to an official publisher or vendor page and complete a purchase, we may earn a commission at no additional cost to you. We never invent prices, discounts, or unverified ratings.</p></section>`));
 fs.writeFileSync(path.join(outDir, 'privacy.html'), layout(`Privacy Policy | ${THEME.siteName}`, 'Privacy Policy', '/privacy.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto"><h1 class="text-2xl font-bold mb-4">Privacy Policy</h1><p class="text-stone-600 text-sm">We respect visitor privacy and use standard analytics (Google Analytics 4) to understand site traffic. External vendor websites operate under their own privacy policies.</p></section>`));
 fs.writeFileSync(path.join(outDir, 'terms.html'), layout(`Terms of Use | ${THEME.siteName}`, 'Terms of Use', '/terms.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto"><h1 class="text-2xl font-bold mb-4">Terms of Use</h1><p class="text-stone-600 text-sm">All content on this site is for informational and educational purposes only. Always follow proper workshop safety practices, local regulations, and official manufacturer or publisher instructions.</p></section>`));
 
-const urls = ['/', ...PRODUCTS.map((p) => `/${p.slug}`), ...extraArticles.map((a) => `/${a.slug}`), '/disclosure', '/privacy', '/terms'];
+const urls = ['/', ...PRODUCTS.map((p) => `/${p.slug}`), ...COMPARISONS.map((c) => `/${c.slug}`), ...extraArticles.map((a) => `/${a.slug}`), '/disclosure', '/privacy', '/terms'];
 fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${THEME.siteUrl}${u}</loc><lastmod>${UPDATED_AT}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${THEME.siteUrl}/sitemap.xml\n`);
 fs.writeFileSync(path.join(outDir, `${THEME.indexNowKey}.txt`), `${THEME.indexNowKey}\n`);
 fs.writeFileSync(path.join(outDir, 'ads.txt'), `google.com, ${THEME.adsenseId.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
 fs.writeFileSync(path.join(outDir, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(THEME.siteName)}</title><link>${THEME.siteUrl}/</link><description>${esc(THEME.tagline)}</description><language>en-us</language>${extraArticles.slice(0, 10).map((a) => `<item><title>${esc(a.title)}</title><link>${THEME.siteUrl}/${esc(a.slug)}</link><description>${esc(a.description)}</description></item>`).join('')}</channel></rss>\n`);
-console.log(`Homestead DIY Guide generated successfully (${urls.length} URLs)!`);
+console.log(`Homestead DIY Guide v2 (Wirecutter) generated successfully (${urls.length} URLs, ${COMPARISONS.length} A vs B pages)!`);
