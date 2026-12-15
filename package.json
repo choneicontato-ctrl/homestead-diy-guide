@@ -1,0 +1,8 @@
+{
+  "name": "homestead-diy-guide",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node generator.mjs"
+  }
+}
