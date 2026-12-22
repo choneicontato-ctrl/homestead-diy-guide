@@ -404,7 +404,7 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '', stickyBar = 
         </ul>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-[var(--color-border)] text-center">© 2026 ${esc(THEME.siteName)} · Independent Homestead &amp; DIY Portal · Updated ${UPDATED_AT}</div>
+    <div class="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-[var(--color-border)] text-center">© ${new Date().getFullYear()} ${esc(THEME.siteName)} · Independent Homestead &amp; DIY Portal · Updated ${UPDATED_AT}</div>
   </footer>
 
   <script>
@@ -502,7 +502,7 @@ const homeHtml = `
     <div class="lg:col-span-7 bg-stone-900 text-white rounded-2xl p-7 sm:p-9 flex flex-col justify-between shadow-md">
       <div>
         <span class="inline-block bg-[var(--color-primary)] text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4">2026 Independent Buyer Matrix · Verified Official Sources</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-3">Best Off-Grid, Gardening &amp; DIY Guides Compared (2026)</h1>
+        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-3">Best Off-Grid, Gardening &amp; DIY Guides Compared (${new Date().getFullYear()})</h1>
         <p class="text-sm sm:text-base text-stone-300 leading-relaxed mb-6">Side-by-side overviews of ${PRODUCTS.length} homesteading books, backyard seed kits, woodworking blueprints, and preparedness manuals — with honest trade-offs and direct publisher links.</p>
       </div>
       <div class="flex flex-wrap gap-3">
@@ -530,7 +530,7 @@ const homeHtml = `
   <section id="top-picks" class="mb-10 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-sm overflow-hidden">
     <div class="p-5 border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2">
       <div>
-        <h2 class="text-xl font-extrabold">Quick Comparison Table — Top Picks (2026)</h2>
+        <h2 class="text-xl font-extrabold">Quick Comparison Table — Top Picks (${new Date().getFullYear()})</h2>
         <p class="text-xs text-[var(--color-muted)]">Verified attributes only (no invented ratings or prices). Always check current pricing on the official vendor page.</p>
       </div>
       <span class="text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-highlight)] px-3 py-1 rounded-full">Updated ${UPDATED_AT}</span>
@@ -633,7 +633,7 @@ const homeHtml = `
   ${guidesSection}
   ${finderScript}`;
 
-fs.writeFileSync(path.join(outDir, 'index.html'), layout(`${THEME.siteName} — Off-Grid, Gardening & Woodworking Reviews (2026)`, THEME.tagline, '/', homeHtml));
+fs.writeFileSync(path.join(outDir, 'index.html'), layout(`${THEME.siteName} — Off-Grid, Gardening & Woodworking Reviews (${new Date().getFullYear()})`, THEME.tagline, '/', homeHtml));
 
 // INDIVIDUAL PRODUCT REVIEW PAGES (with Quick Verdict, Pros & Cons, Spec Table, Comparisons, Sticky Mobile CTA)
 for (const p of PRODUCTS) {
@@ -670,7 +670,7 @@ for (const p of PRODUCTS) {
         </div>
         <div>
           <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">${esc(p.badge)} · ${esc(p.format)}</span>
-          <h1 class="text-3xl font-extrabold mb-3">${esc(p.name)} Review (2026)</h1>
+          <h1 class="text-3xl font-extrabold mb-3">${esc(p.name)} Review (${new Date().getFullYear()})</h1>
           <p class="text-sm text-[var(--color-muted)] mb-5 leading-relaxed">${esc(p.summary)}</p>
           <a href="${esc(p.url)}" rel="nofollow sponsored" target="_blank" class="inline-block btn-primary font-bold px-6 py-3 rounded-lg">Visit Official Publisher Page →</a>
           <p class="text-[11px] text-stone-400 mt-2">Affiliate link: we may earn a commission at no extra cost to you.</p>
@@ -752,13 +752,13 @@ for (const p of PRODUCTS) {
       </section>` : ''}
     </article>`;
 
-  fs.writeFileSync(path.join(outDir, `${p.slug}.html`), layout(`${p.name} Review (2026) — Overview & Official Info | ${THEME.siteName}`, p.summary, `/${p.slug}.html`, detailHtml, schema, stickyBar));
+  fs.writeFileSync(path.join(outDir, `${p.slug}.html`), layout(`${p.name} Review (${new Date().getFullYear()}) — Overview & Official Info | ${THEME.siteName}`, p.summary, `/${p.slug}.html`, detailHtml, schema, stickyBar));
 }
 
 // AUTOMATIC HEAD-TO-HEAD "A vs B" COMPARISON PAGES
 for (const c of COMPARISONS) {
   const { a, b } = c;
-  const title = `${a.name} vs ${b.name} (2026) — Side-by-Side Comparison`;
+  const title = `${a.name} vs ${b.name} (${new Date().getFullYear()}) — Side-by-Side Comparison`;
   const desc = `Compare ${a.name} (${a.format}) vs ${b.name} (${b.format}): key differences, format, pros, trade-offs, and who each option fits best.`;
   const schema = `<script type="application/ld+json">${JSON.stringify([
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -776,7 +776,7 @@ for (const c of COMPARISONS) {
     <nav class="text-xs text-[var(--color-muted)] mb-4"><a href="/" class="hover:text-[var(--color-primary)]">Home</a> › <a href="/#comparisons" class="hover:text-[var(--color-primary)]">Comparisons</a> › <strong>${esc(a.name)} vs ${esc(b.name)}</strong></nav>
     <article class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto shadow-sm">
       <span class="inline-block bg-[var(--color-highlight)] text-[var(--color-primary)] text-xs font-bold px-3 py-1 rounded-full mb-3">Side-by-Side Comparison · ${esc(a.category)}</span>
-      <h1 class="text-2xl sm:text-3xl font-extrabold mb-3">${esc(a.name)} vs ${esc(b.name)} (2026)</h1>
+      <h1 class="text-2xl sm:text-3xl font-extrabold mb-3">${esc(a.name)} vs ${esc(b.name)} (${new Date().getFullYear()})</h1>
       <p class="text-sm text-[var(--color-muted)] mb-6 leading-relaxed">Deciding between <strong>${esc(a.name)}</strong> and <strong>${esc(b.name)}</strong>? Below is a factual side-by-side breakdown of format, ideal use case, and verified highlights so you can pick the right fit.</p>
 
       <div class="overflow-x-auto border border-[var(--color-border)] rounded-xl mb-8">
