@@ -398,7 +398,7 @@ const layout = (title, desc, canonical, bodyHtml, extraSchema = '', stickyBar = 
         <strong class="text-sm text-[var(--color-text)]">Transparency &amp; Legal</strong>
         <ul class="mt-2 space-y-1">
           <li><a href="/disclosure">Affiliate Disclosure</a></li>
-          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li>
           <li><a href="/terms">Terms of Use</a></li>
           <li><a href="/rss.xml">RSS Feed</a></li>
         </ul>
@@ -841,6 +841,14 @@ for (const a of extraArticles) {
 fs.writeFileSync(path.join(outDir, 'disclosure.html'), layout(`Affiliate Disclosure | ${THEME.siteName}`, 'Affiliate transparency disclosure', '/disclosure.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto space-y-3"><h1 class="text-2xl font-bold">Affiliate Disclosure</h1><p class="text-stone-600 text-sm leading-relaxed">${esc(THEME.siteName)} participates in affiliate marketing programs (including Digistore24). When you click a link to an official publisher or vendor page and complete a purchase, we may earn a commission at no additional cost to you. We never invent prices, discounts, or unverified ratings.</p></section>`));
 fs.writeFileSync(path.join(outDir, 'privacy.html'), layout(`Privacy Policy | ${THEME.siteName}`, 'Privacy Policy', '/privacy.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto"><h1 class="text-2xl font-bold mb-4">Privacy Policy</h1><p class="text-stone-600 text-sm">We respect visitor privacy and use standard analytics (Google Analytics 4) to understand site traffic. External vendor websites operate under their own privacy policies.</p></section>`));
 fs.writeFileSync(path.join(outDir, 'terms.html'), layout(`Terms of Use | ${THEME.siteName}`, 'Terms of Use', '/terms.html', `<section class="bg-white border rounded-2xl p-8 max-w-3xl mx-auto"><h1 class="text-2xl font-bold mb-4">Terms of Use</h1><p class="text-stone-600 text-sm">All content on this site is for informational and educational purposes only. Always follow proper workshop safety practices, local regulations, and official manufacturer or publisher instructions.</p></section>`));
+
+
+for (const sp of [
+  { s: 'about', t: 'About Us', b: '<h1>About Us</h1><p>Independent editorial comparison and consumer guide portal. We research official manufacturer and publisher documentation to help visitors compare options transparently without fabricated prices or ratings.</p>' },
+  { s: 'contact', t: 'Contact', b: '<h1>Editorial Contact</h1><p>For editorial questions, corrections, or notices, contact us at: <strong>chonei.contato@gmail.com</strong>.</p>' },
+]) {
+  fs.writeFileSync(path.join(outDir, `${sp.s}.html`), layout(`${sp.t} | ${THEME.siteName}`, sp.t, `/${sp.s}.html`, `<article class="bg-white border rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto space-y-3">${sp.b}</article>`));
+}
 
 const urls = ['/', ...PRODUCTS.map((p) => `/${p.slug}`), ...COMPARISONS.map((c) => `/${c.slug}`), ...extraArticles.map((a) => `/${a.slug}`), '/disclosure', '/privacy', '/terms'];
 fs.writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${THEME.siteUrl}${u}</loc><lastmod>${UPDATED_AT}</lastmod></url>`).join('\n')}\n</urlset>\n`);
